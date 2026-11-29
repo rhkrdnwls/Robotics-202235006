@@ -10,7 +10,7 @@
 #define RL_IN2 15
 
 #define STOP_DISTANCE 250
-#define CLEAR_DISTANCE 500
+#define CLEAR_DISTANCE 400
 
 uint8_t packet[47];
 
