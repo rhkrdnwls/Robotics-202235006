@@ -1,0 +1,18 @@
+[2.528s] Invoking command in '/home/edu42/robot_navigation/colcon_ws/src/5_slam': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/edu42/robot_navigation/colcon_ws/build/5_nav/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/edu42/robot_navigation/colcon_ws/install/5_nav/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/5_nav build --build-base /home/edu42/robot_navigation/colcon_ws/build/5_nav/build install --record /home/edu42/robot_navigation/colcon_ws/build/5_nav/install.log --install-scripts $base/lib/5_nav --single-version-externally-managed install_data
+[2.825s] running egg_info
+[2.846s] writing ../../build/5_nav/5_nav.egg-info/PKG-INFO
+[2.846s] writing dependency_links to ../../build/5_nav/5_nav.egg-info/dependency_links.txt
+[2.846s] writing requirements to ../../build/5_nav/5_nav.egg-info/requires.txt
+[2.846s] writing top-level names to ../../build/5_nav/5_nav.egg-info/top_level.txt
+[2.887s] reading manifest file '../../build/5_nav/5_nav.egg-info/SOURCES.txt'
+[2.888s] writing manifest file '../../build/5_nav/5_nav.egg-info/SOURCES.txt'
+[2.888s] running build
+[2.888s] running build_py
+[2.888s] running install
+[2.896s] running install_lib
+[2.916s] running install_data
+[2.917s] running install_egg_info
+[2.938s] removing '/home/edu42/robot_navigation/colcon_ws/install/5_nav/lib/python3.12/site-packages/5_nav-0.0.0-py3.12.egg-info' (and everything under it)
+[2.938s] Copying ../../build/5_nav/5_nav.egg-info to /home/edu42/robot_navigation/colcon_ws/install/5_nav/lib/python3.12/site-packages/5_nav-0.0.0-py3.12.egg-info
+[2.939s] running install_scripts
+[3.083s] writing list of installed files to '/home/edu42/robot_navigation/colcon_ws/build/5_nav/install.log'

@@ -1,0 +1,27 @@
+running egg_info
+creating ../../build/6_gazebo/6_gazebo.egg-info
+writing ../../build/6_gazebo/6_gazebo.egg-info/PKG-INFO
+writing dependency_links to ../../build/6_gazebo/6_gazebo.egg-info/dependency_links.txt
+writing requirements to ../../build/6_gazebo/6_gazebo.egg-info/requires.txt
+writing top-level names to ../../build/6_gazebo/6_gazebo.egg-info/top_level.txt
+writing manifest file '../../build/6_gazebo/6_gazebo.egg-info/SOURCES.txt'
+reading manifest file '../../build/6_gazebo/6_gazebo.egg-info/SOURCES.txt'
+writing manifest file '../../build/6_gazebo/6_gazebo.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/edu42/robot_navigation/colcon_ws/build/6_gazebo/build
+creating /home/edu42/robot_navigation/colcon_ws/build/6_gazebo/build/lib
+creating /home/edu42/robot_navigation/colcon_ws/build/6_gazebo/build/lib/6_gazebo
+copying 6_gazebo/__init__.py -> /home/edu42/robot_navigation/colcon_ws/build/6_gazebo/build/lib/6_gazebo
+running install
+running install_lib
+creating /home/edu42/robot_navigation/colcon_ws/install/6_gazebo/lib/python3.12/site-packages/6_gazebo
+copying /home/edu42/robot_navigation/colcon_ws/build/6_gazebo/build/lib/6_gazebo/__init__.py -> /home/edu42/robot_navigation/colcon_ws/install/6_gazebo/lib/python3.12/site-packages/6_gazebo
+byte-compiling /home/edu42/robot_navigation/colcon_ws/install/6_gazebo/lib/python3.12/site-packages/6_gazebo/__init__.py to __init__.cpython-312.pyc
+running install_data
+creating /home/edu42/robot_navigation/colcon_ws/install/6_gazebo/share/ament_index
+creating /home/edu42/robot_navigation/colcon_ws/install/6_gazebo/share/ament_index/resource_index
+creating /home/edu42/robot_navigation/colcon_ws/install/6_gazebo/share/ament_index/resource_index/packages
+copying resource/6_gazebo -> /home/edu42/robot_navigation/colcon_ws/install/6_gazebo/share/ament_index/resource_index/packages
+creating /home/edu42/robot_navigation/colcon_ws/install/6_gazebo/share/6_gazebo/launch
+error: can't copy 'launch/turtlebot3_world_launch.py': doesn't exist or not a regular file

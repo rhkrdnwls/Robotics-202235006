@@ -1,0 +1,17 @@
+[2.673s] Invoking command in '/home/edu42/robot_navigation/colcon_ws/src/6_gazebo': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/edu42/robot_navigation/colcon_ws/build/6_gazebo/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/edu42/robot_navigation/colcon_ws/install/6_gazebo/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/6_gazebo build --build-base /home/edu42/robot_navigation/colcon_ws/build/6_gazebo/build install --record /home/edu42/robot_navigation/colcon_ws/build/6_gazebo/install.log --install-scripts $base/lib/6_gazebo --single-version-externally-managed install_data
+[2.977s] running egg_info
+[2.997s] writing ../../build/6_gazebo/6_gazebo.egg-info/PKG-INFO
+[2.997s] writing dependency_links to ../../build/6_gazebo/6_gazebo.egg-info/dependency_links.txt
+[2.997s] deleting ../../build/6_gazebo/6_gazebo.egg-info/entry_points.txt
+[2.998s] writing requirements to ../../build/6_gazebo/6_gazebo.egg-info/requires.txt
+[2.998s] writing top-level names to ../../build/6_gazebo/6_gazebo.egg-info/top_level.txt
+[3.040s] reading manifest file '../../build/6_gazebo/6_gazebo.egg-info/SOURCES.txt'
+[3.040s] writing manifest file '../../build/6_gazebo/6_gazebo.egg-info/SOURCES.txt'
+[3.041s] running build
+[3.041s] running build_py
+[3.041s] running install
+[3.048s] running install_lib
+[3.070s] running install_data
+[3.070s] error: can't copy 'world/custom_world.world': doesn't exist or not a regular file
+[3.070s] creating /home/edu42/robot_navigation/colcon_ws/install/6_gazebo/share/6_gazebo/world
+[3.092s] Invoked command in '/home/edu42/robot_navigation/colcon_ws/src/6_gazebo' returned '1': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/edu42/robot_navigation/colcon_ws/build/6_gazebo/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/edu42/robot_navigation/colcon_ws/install/6_gazebo/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/6_gazebo build --build-base /home/edu42/robot_navigation/colcon_ws/build/6_gazebo/build install --record /home/edu42/robot_navigation/colcon_ws/build/6_gazebo/install.log --install-scripts $base/lib/6_gazebo --single-version-externally-managed install_data

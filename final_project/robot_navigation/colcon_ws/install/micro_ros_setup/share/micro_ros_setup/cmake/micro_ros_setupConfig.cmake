@@ -1,0 +1,1 @@
+/home/edu42/Documents/git/final_project/robot_navigation/colcon_ws/build/micro_ros_setup/ament_cmake_core/micro_ros_setupConfig.cmake

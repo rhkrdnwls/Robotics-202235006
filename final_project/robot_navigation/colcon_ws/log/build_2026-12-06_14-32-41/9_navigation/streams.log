@@ -1,0 +1,38 @@
+[8.019s] Invoking command in '/home/edu42/robot_navigation/colcon_ws/src/9_navigation': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/edu42/robot_navigation/colcon_ws/build/9_navigation/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/edu42/robot_navigation/colcon_ws/install/9_navigation/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/9_navigation build --build-base /home/edu42/robot_navigation/colcon_ws/build/9_navigation/build install --record /home/edu42/robot_navigation/colcon_ws/build/9_navigation/install.log --install-scripts $base/lib/9_navigation --single-version-externally-managed install_data
+[8.689s] running egg_info
+[8.689s] creating ../../build/9_navigation/9_navigation.egg-info
+[8.742s] writing ../../build/9_navigation/9_navigation.egg-info/PKG-INFO
+[8.744s] writing dependency_links to ../../build/9_navigation/9_navigation.egg-info/dependency_links.txt
+[8.744s] writing requirements to ../../build/9_navigation/9_navigation.egg-info/requires.txt
+[8.744s] writing top-level names to ../../build/9_navigation/9_navigation.egg-info/top_level.txt
+[8.744s] writing manifest file '../../build/9_navigation/9_navigation.egg-info/SOURCES.txt'
+[8.803s] reading manifest file '../../build/9_navigation/9_navigation.egg-info/SOURCES.txt'
+[8.803s] writing manifest file '../../build/9_navigation/9_navigation.egg-info/SOURCES.txt'
+[8.804s] running build
+[8.804s] running build_py
+[8.804s] creating /home/edu42/robot_navigation/colcon_ws/build/9_navigation/build
+[8.804s] creating /home/edu42/robot_navigation/colcon_ws/build/9_navigation/build/lib
+[8.805s] creating /home/edu42/robot_navigation/colcon_ws/build/9_navigation/build/lib/9_navigation
+[8.805s] copying 9_navigation/__init__.py -> /home/edu42/robot_navigation/colcon_ws/build/9_navigation/build/lib/9_navigation
+[8.805s] running install
+[8.815s] running install_lib
+[8.842s] creating /home/edu42/robot_navigation/colcon_ws/install/9_navigation/lib/python3.12/site-packages/9_navigation
+[8.842s] copying /home/edu42/robot_navigation/colcon_ws/build/9_navigation/build/lib/9_navigation/__init__.py -> /home/edu42/robot_navigation/colcon_ws/install/9_navigation/lib/python3.12/site-packages/9_navigation
+[8.843s] byte-compiling /home/edu42/robot_navigation/colcon_ws/install/9_navigation/lib/python3.12/site-packages/9_navigation/__init__.py to __init__.cpython-312.pyc
+[8.844s] running install_data
+[8.844s] creating /home/edu42/robot_navigation/colcon_ws/install/9_navigation/share/ament_index
+[8.845s] creating /home/edu42/robot_navigation/colcon_ws/install/9_navigation/share/ament_index/resource_index
+[8.845s] creating /home/edu42/robot_navigation/colcon_ws/install/9_navigation/share/ament_index/resource_index/packages
+[8.845s] copying resource/9_navigation -> /home/edu42/robot_navigation/colcon_ws/install/9_navigation/share/ament_index/resource_index/packages
+[8.845s] creating /home/edu42/robot_navigation/colcon_ws/install/9_navigation/share/9_navigation/launch
+[8.846s] copying launch/spawn_my_burger_edit.launch.py -> /home/edu42/robot_navigation/colcon_ws/install/9_navigation/share/9_navigation/launch
+[8.846s] copying launch/my_nav_world.launch.py -> /home/edu42/robot_navigation/colcon_ws/install/9_navigation/share/9_navigation/launch
+[8.846s] creating /home/edu42/robot_navigation/colcon_ws/install/9_navigation/share/9_navigation/config
+[8.846s] copying config/turtlebot3_burger_bridge.yaml -> /home/edu42/robot_navigation/colcon_ws/install/9_navigation/share/9_navigation/config
+[8.846s] creating /home/edu42/robot_navigation/colcon_ws/install/9_navigation/share/9_navigation/models
+[8.847s] creating /home/edu42/robot_navigation/colcon_ws/install/9_navigation/share/9_navigation/models/turtlebot3_burger
+[8.847s] running install_egg_info
+[8.873s] Copying ../../build/9_navigation/9_navigation.egg-info to /home/edu42/robot_navigation/colcon_ws/install/9_navigation/lib/python3.12/site-packages/9_navigation-0.0.0-py3.12.egg-info
+[8.873s] running install_scripts
+[9.127s] writing list of installed files to '/home/edu42/robot_navigation/colcon_ws/build/9_navigation/install.log'
+[9.241s] Invoked command in '/home/edu42/robot_navigation/colcon_ws/src/9_navigation' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/edu42/robot_navigation/colcon_ws/build/9_navigation/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/edu42/robot_navigation/colcon_ws/install/9_navigation/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/9_navigation build --build-base /home/edu42/robot_navigation/colcon_ws/build/9_navigation/build install --record /home/edu42/robot_navigation/colcon_ws/build/9_navigation/install.log --install-scripts $base/lib/9_navigation --single-version-externally-managed install_data

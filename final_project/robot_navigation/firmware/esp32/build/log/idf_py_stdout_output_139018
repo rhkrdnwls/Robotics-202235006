@@ -1,0 +1,76 @@
+Command: ninja flash
+[0/2] Re-checking globbed directories...
+[1/6] cd /home/edu42/robot_navigation/firmware/esp32/build/esp-idf/esptool_py && /home/edu42/.espressif/tools/python/v5.5.5/venv/bin/python /home/edu42/.espressif/v5.5.5/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /home/edu42/robot_navigation/firmware/esp32/build/partition_table/partition-table.bin /home/edu42/robot_navigation/firmware/esp32/build/hello_world.bin
+hello_world.bin binary size 0xcac00 bytes. Smallest app partition is 0x100000 bytes. 0x35400 bytes (21%) free.
+[2/6] Performing build step for 'bootloader'
+[1/1] cd /home/edu42/robot_navigation/firmware/esp32/build/bootloader/esp-idf/esptool_py && /home/edu42/.espressif/tools/python/v5.5.5/venv/bin/python /home/edu42/.espressif/v5.5.5/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 /home/edu42/robot_navigation/firmware/esp32/build/bootloader/bootloader.bin
+Bootloader binary size 0x6610 bytes. 0x9f0 bytes (9%) free.
+[3/6] No install step for 'bootloader'
+[4/6] Completed 'bootloader'
+[4/6] cd /home/edu42/.espressif/v5.5.5/esp-idf/components/esptool_py && /usr/bin/cmake -D IDF_PATH=/home/edu42/.espressif/v5.5.5/esp-idf -D "SERIAL_TOOL=/home/edu42/.espressif/tools/python/v5.5.5/venv/bin/python;;/home/edu42/.espressif/v5.5.5/esp-idf/components/esptool_py/esptool/esptool.py;--chip;esp32" -D "SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args" -D WORKING_DIRECTORY=/home/edu42/robot_navigation/firmware/esp32/build -P /home/edu42/.espressif/v5.5.5/esp-idf/components/esptool_py/run_serial_tool.cmake
+esptool.py --chip esp32 -p /dev/ttyUSB0 -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 40m --flash_size 2MB 0x1000 bootloader/bootloader.bin 0x10000 hello_world.bin 0x8000 partition_table/partition-table.bin
+esptool.py v4.14.0
+Serial port /dev/ttyUSB0
+Connecting.....
+Chip is ESP32-D0WDQ6 (revision v1.1)
+Features: WiFi, BT, Dual Core, 240MHz, VRef calibration in efuse, Coding Scheme None
+Crystal is 40MHz
+MAC: 34:98:7a:b3:ce:98
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00001000 to 0x00007fff...
+Flash will be erased from 0x00010000 to 0x000dafff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+SHA digest in image updated
+Compressed 26128 bytes to 16496...
+Writing at 0x00001000... (50 %)
+Writing at 0x00007577... (100 %)
+Wrote 26128 bytes (16496 compressed) at 0x00001000 in 0.7 seconds (effective 285.1 kbit/s)...
+Hash of data verified.
+Compressed 830464 bytes to 529729...
+Writing at 0x00010000... (3 %)
+Writing at 0x0001c075... (6 %)
+Writing at 0x00024b9f... (9 %)
+Writing at 0x0002f8ac... (12 %)
+Writing at 0x00035390... (15 %)
+Writing at 0x0003b133... (18 %)
+Writing at 0x00041581... (21 %)
+Writing at 0x00046e4d... (24 %)
+Writing at 0x0004c94f... (27 %)
+Writing at 0x00052258... (30 %)
+Writing at 0x00057d52... (33 %)
+Writing at 0x0005db0d... (36 %)
+Writing at 0x0006381f... (39 %)
+Writing at 0x000697e1... (42 %)
+Writing at 0x0006f410... (45 %)
+Writing at 0x000753dc... (48 %)
+Writing at 0x0007a839... (51 %)
+Writing at 0x00080377... (54 %)
+Writing at 0x00085eeb... (57 %)
+Writing at 0x0008b60e... (60 %)
+Writing at 0x00090dd3... (63 %)
+Writing at 0x00096824... (66 %)
+Writing at 0x0009c52f... (69 %)
+Writing at 0x000a21b0... (72 %)
+Writing at 0x000a7f52... (75 %)
+Writing at 0x000ad8dd... (78 %)
+Writing at 0x000b3251... (81 %)
+Writing at 0x000bba39... (84 %)
+Writing at 0x000c1a16... (87 %)
+Writing at 0x000c7ab5... (90 %)
+Writing at 0x000cd5cf... (93 %)
+Writing at 0x000d34f0... (96 %)
+Writing at 0x000d88d8... (100 %)
+Wrote 830464 bytes (529729 compressed) at 0x00010000 in 12.0 seconds (effective 551.7 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 103...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (103 compressed) at 0x00008000 in 0.1 seconds (effective 489.6 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...

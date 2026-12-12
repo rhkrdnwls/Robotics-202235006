@@ -1,0 +1,29 @@
+[2.452s] Invoking command in '/home/edu42/robot_navigation/colcon_ws/src/6_gazebo': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/edu42/robot_navigation/colcon_ws/build/6_gazebo/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/edu42/robot_navigation/colcon_ws/install/6_gazebo/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/6_gazebo build --build-base /home/edu42/robot_navigation/colcon_ws/build/6_gazebo/build install --record /home/edu42/robot_navigation/colcon_ws/build/6_gazebo/install.log --install-scripts $base/lib/6_gazebo --single-version-externally-managed install_data
+[2.890s] running egg_info
+[2.890s] creating ../../build/6_gazebo/6_gazebo.egg-info
+[2.910s] writing ../../build/6_gazebo/6_gazebo.egg-info/PKG-INFO
+[2.910s] writing dependency_links to ../../build/6_gazebo/6_gazebo.egg-info/dependency_links.txt
+[2.910s] writing requirements to ../../build/6_gazebo/6_gazebo.egg-info/requires.txt
+[2.910s] writing top-level names to ../../build/6_gazebo/6_gazebo.egg-info/top_level.txt
+[2.911s] writing manifest file '../../build/6_gazebo/6_gazebo.egg-info/SOURCES.txt'
+[2.951s] reading manifest file '../../build/6_gazebo/6_gazebo.egg-info/SOURCES.txt'
+[2.952s] writing manifest file '../../build/6_gazebo/6_gazebo.egg-info/SOURCES.txt'
+[2.952s] running build
+[2.952s] running build_py
+[2.952s] creating /home/edu42/robot_navigation/colcon_ws/build/6_gazebo/build
+[2.952s] creating /home/edu42/robot_navigation/colcon_ws/build/6_gazebo/build/lib
+[2.953s] creating /home/edu42/robot_navigation/colcon_ws/build/6_gazebo/build/lib/6_gazebo
+[2.953s] copying 6_gazebo/__init__.py -> /home/edu42/robot_navigation/colcon_ws/build/6_gazebo/build/lib/6_gazebo
+[2.953s] running install
+[2.960s] running install_lib
+[2.980s] creating /home/edu42/robot_navigation/colcon_ws/install/6_gazebo/lib/python3.12/site-packages/6_gazebo
+[2.980s] copying /home/edu42/robot_navigation/colcon_ws/build/6_gazebo/build/lib/6_gazebo/__init__.py -> /home/edu42/robot_navigation/colcon_ws/install/6_gazebo/lib/python3.12/site-packages/6_gazebo
+[2.981s] byte-compiling /home/edu42/robot_navigation/colcon_ws/install/6_gazebo/lib/python3.12/site-packages/6_gazebo/__init__.py to __init__.cpython-312.pyc
+[2.981s] running install_data
+[2.981s] creating /home/edu42/robot_navigation/colcon_ws/install/6_gazebo/share/ament_index
+[2.981s] creating /home/edu42/robot_navigation/colcon_ws/install/6_gazebo/share/ament_index/resource_index
+[2.982s] creating /home/edu42/robot_navigation/colcon_ws/install/6_gazebo/share/ament_index/resource_index/packages
+[2.982s] copying resource/6_gazebo -> /home/edu42/robot_navigation/colcon_ws/install/6_gazebo/share/ament_index/resource_index/packages
+[2.982s] creating /home/edu42/robot_navigation/colcon_ws/install/6_gazebo/share/6_gazebo/launch
+[2.982s] error: can't copy 'launch/turtlebot3_world_launch.py': doesn't exist or not a regular file
+[3.004s] Invoked command in '/home/edu42/robot_navigation/colcon_ws/src/6_gazebo' returned '1': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/edu42/robot_navigation/colcon_ws/build/6_gazebo/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/edu42/robot_navigation/colcon_ws/install/6_gazebo/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/6_gazebo build --build-base /home/edu42/robot_navigation/colcon_ws/build/6_gazebo/build install --record /home/edu42/robot_navigation/colcon_ws/build/6_gazebo/install.log --install-scripts $base/lib/6_gazebo --single-version-externally-managed install_data

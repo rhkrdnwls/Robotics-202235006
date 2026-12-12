@@ -1,0 +1,50 @@
+Command: ninja flash
+[0/2] Re-checking globbed directories...
+[1/11] Performing build step for 'bootloader'
+[1/1] cd /home/edu42/robot_navigation/firmware/esp32/build/bootloader/esp-idf/esptool_py && /home/edu42/.espressif/tools/python/v5.5.5/venv/bin/python /home/edu42/.espressif/v5.5.5/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 /home/edu42/robot_navigation/firmware/esp32/build/bootloader/bootloader.bin
+Bootloader binary size 0x6610 bytes. 0x9f0 bytes (9%) free.
+[2/11] No install step for 'bootloader'
+[3/11] Completed 'bootloader'
+[4/11] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/main.cpp.obj
+/home/edu42/robot_navigation/firmware/esp32/main/main.cpp: In function 'void {anonymous}::micro_ros_task(void*)':
+/home/edu42/robot_navigation/firmware/esp32/main/main.cpp:176:32: warning: 'rcl_ret_t rclc_timer_init_default(rcl_timer_t*, rclc_support_t*, uint64_t, rcl_timer_callback_t)' is deprecated: Call rclc_timer_init_default2 instead [-Wdeprecated-declarations]
+  176 |         rclc_timer_init_default(
+      |         ~~~~~~~~~~~~~~~~~~~~~~~^
+  177 |             &timer,
+      |             ~~~~~~~             
+  178 |             &support,
+      |             ~~~~~~~~~           
+  179 |             RCL_MS_TO_NS(timer_period_ms),
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  180 |             timer_callback));
+      |             ~~~~~~~~~~~~~~~     
+/home/edu42/robot_navigation/firmware/esp32/main/main.cpp:40:25: note: in definition of macro 'RCCHECK'
+   40 |         rcl_ret_t rc = (fn);                  \
+      |                         ^~
+In file included from /home/edu42/robot_navigation/firmware/esp32/managed_components/micro-ros__micro_ros_espidf_component/include/rclc/rclc.h:32,
+                 from /home/edu42/robot_navigation/firmware/esp32/main/main.cpp:9:
+/home/edu42/robot_navigation/firmware/esp32/managed_components/micro-ros__micro_ros_espidf_component/include/rclc/timer.h:63:1: note: declared here
+   63 | rclc_timer_init_default(
+      | ^~~~~~~~~~~~~~~~~~~~~~~
+[5/11] Linking C static library esp-idf/main/libmain.a
+[6/11] Generating esp-idf/esp_system/ld/sections.ld
+[7/11] Linking CXX executable hello_world.elf
+[8/11] Generating binary image from built executable
+esptool.py v4.14.0
+Creating esp32 image...
+Merged 2 ELF sections
+Successfully created esp32 image.
+Generated /home/edu42/robot_navigation/firmware/esp32/build/hello_world.bin
+[9/11] cd /home/edu42/robot_navigation/firmware/esp32/build/esp-idf/esptool_py && /home/edu42/.espressif/tools/python/v5.5.5/venv/bin/python /home/edu42/.espressif/v5.5.5/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /home/edu42/robot_navigation/firmware/esp32/build/partition_table/partition-table.bin /home/edu42/robot_navigation/firmware/esp32/build/hello_world.bin
+hello_world.bin binary size 0x3e180 bytes. Smallest app partition is 0x100000 bytes. 0xc1e80 bytes (76%) free.
+[9/11] cd /home/edu42/.espressif/v5.5.5/esp-idf/components/esptool_py && /usr/bin/cmake -D IDF_PATH=/home/edu42/.espressif/v5.5.5/esp-idf -D "SERIAL_TOOL=/home/edu42/.espressif/tools/python/v5.5.5/venv/bin/python;;/home/edu42/.espressif/v5.5.5/esp-idf/components/esptool_py/esptool/esptool.py;--chip;esp32" -D "SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args" -D WORKING_DIRECTORY=/home/edu42/robot_navigation/firmware/esp32/build -P /home/edu42/.espressif/v5.5.5/esp-idf/components/esptool_py/run_serial_tool.cmake
+esptool.py --chip esp32 -p /dev/ttyUSB0 -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 40m --flash_size 2MB 0x1000 bootloader/bootloader.bin 0x10000 hello_world.bin 0x8000 partition_table/partition-table.bin
+esptool.py v4.14.0
+Serial port /dev/ttyUSB0
+
+A fatal error occurred: Could not open /dev/ttyUSB0, the port is busy or doesn't exist.
+([Errno 11] Could not exclusively lock port /dev/ttyUSB0: [Errno 11] Resource temporarily unavailable)
+
+FAILED: CMakeFiles/flash /home/edu42/robot_navigation/firmware/esp32/build/CMakeFiles/flash 
+cd /home/edu42/.espressif/v5.5.5/esp-idf/components/esptool_py && /usr/bin/cmake -D IDF_PATH=/home/edu42/.espressif/v5.5.5/esp-idf -D "SERIAL_TOOL=/home/edu42/.espressif/tools/python/v5.5.5/venv/bin/python;;/home/edu42/.espressif/v5.5.5/esp-idf/components/esptool_py/esptool/esptool.py;--chip;esp32" -D "SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args" -D WORKING_DIRECTORY=/home/edu42/robot_navigation/firmware/esp32/build -P /home/edu42/.espressif/v5.5.5/esp-idf/components/esptool_py/run_serial_tool.cmake
+ninja: build stopped: subcommand failed.

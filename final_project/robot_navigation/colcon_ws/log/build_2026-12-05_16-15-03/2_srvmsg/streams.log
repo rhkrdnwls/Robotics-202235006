@@ -1,0 +1,21 @@
+[2.532s] Invoking command in '/home/edu42/robot_navigation/colcon_ws/src/2_srvmsg': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/edu42/robot_navigation/colcon_ws/build/2_srvmsg/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/edu42/robot_navigation/colcon_ws/install/2_srvmsg/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/2_srvmsg build --build-base /home/edu42/robot_navigation/colcon_ws/build/2_srvmsg/build install --record /home/edu42/robot_navigation/colcon_ws/build/2_srvmsg/install.log --install-scripts $base/lib/2_srvmsg --single-version-externally-managed install_data
+[2.858s] running egg_info
+[2.877s] writing ../../build/2_srvmsg/2_srvmsg.egg-info/PKG-INFO
+[2.878s] writing dependency_links to ../../build/2_srvmsg/2_srvmsg.egg-info/dependency_links.txt
+[2.878s] writing entry points to ../../build/2_srvmsg/2_srvmsg.egg-info/entry_points.txt
+[2.878s] writing requirements to ../../build/2_srvmsg/2_srvmsg.egg-info/requires.txt
+[2.878s] writing top-level names to ../../build/2_srvmsg/2_srvmsg.egg-info/top_level.txt
+[2.919s] reading manifest file '../../build/2_srvmsg/2_srvmsg.egg-info/SOURCES.txt'
+[2.920s] writing manifest file '../../build/2_srvmsg/2_srvmsg.egg-info/SOURCES.txt'
+[2.920s] running build
+[2.920s] running build_py
+[2.920s] running install
+[2.928s] running install_lib
+[2.948s] running install_data
+[2.948s] running install_egg_info
+[2.970s] removing '/home/edu42/robot_navigation/colcon_ws/install/2_srvmsg/lib/python3.12/site-packages/2_srvmsg-0.0.0-py3.12.egg-info' (and everything under it)
+[2.970s] Copying ../../build/2_srvmsg/2_srvmsg.egg-info to /home/edu42/robot_navigation/colcon_ws/install/2_srvmsg/lib/python3.12/site-packages/2_srvmsg-0.0.0-py3.12.egg-info
+[2.971s] running install_scripts
+[3.112s] Installing move_robot_client script to /home/edu42/robot_navigation/colcon_ws/install/2_srvmsg/lib/2_srvmsg
+[3.112s] Installing move_robot_server script to /home/edu42/robot_navigation/colcon_ws/install/2_srvmsg/lib/2_srvmsg
+[3.112s] writing list of installed files to '/home/edu42/robot_navigation/colcon_ws/build/2_srvmsg/install.log'
