@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# ROS 2 환경과 섞이지 않는 깨끗한 셸에서 ESP-IDF v5.5.5만 활성화한다 (수업가이드 44번)
+# activate 스크립트 경로는 EIM 설치 위치에 따라 달라서 자동으로 찾는다.
+ACTIVATE=$(find "$HOME/.espressif" -type f -name 'activate_idf_v5.5.5.sh' 2>/dev/null | head -n 1)
+if [ -z "$ACTIVATE" ]; then
+    echo "activate_idf_v5.5.5.sh 를 찾지 못함 (EIM으로 ESP-IDF v5.5.5 설치 필요)"
+    exit 1
+fi
+
+env -i \
+HOME="$HOME" \
+USER="$USER" \
+TERM="$TERM" \
+DISPLAY="${DISPLAY:-}" \
+XAUTHORITY="${XAUTHORITY:-}" \
+ACTIVATE="$ACTIVATE" \
+PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" \
+bash --noprofile --norc -c '
+    source "$ACTIVATE"
+    export PATH="$IDF_PATH/tools:$PATH"
+    export PATH="$HOME/.local/bin:$PATH"
+    exec bash --noprofile --norc
+'
