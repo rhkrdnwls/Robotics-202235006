@@ -3,7 +3,7 @@
 - 작성자: 202235006 곽우진
 - 수업: 로봇 자율주행: 고수준 판단 및 저수준 제어
 - 환경: Ubuntu 24.04, ROS 2 Jazzy, Gazebo (gz sim), Nav2 (NavFn + MPPI), slam_toolbox, ESP32 + FreeRTOS + micro-ROS (ESP-IDF v5.5.5), Groot2 v1.10.0
-- 실제 로봇 파트(5장)는 2인 팀 작업이다. 팀원: `<팀원 이름, 학번>` / 펌웨어 `main.cpp` 작성: `<작성자>` / 실물 테스트·보정: 공동
+- 실제 로봇 파트(5장)는 2인 팀 작업이다. 팀원: 양OO (202135796) / 3-Task 펌웨어(`firmware/esp32_team_full`) 작성: 양OO / UART 전환·teleop 실물 테스트: 202235006 곽우진
 
 ## 목차
 1. [최종 프로젝트 개요](#1-최종-프로젝트-개요)
@@ -31,7 +31,7 @@
 | 2 | `3_lidar` 탈출 기능 장애물 회피로 custom_world 맵핑 | 지도 `custom_map` 생성 |
 | 3 | narrow_world 4개 방 자율주행 + Costmap·MPPI 튜닝 | 튜닝 전 2/4 → 튜닝 후 **4/4** |
 | 4 | Behavior Tree 회복 행동 고도화 (Groot2) | 초기 위치 오류에서 원본 실패 → 수정본 **성공** |
-| 5 | 실제 PCB 로봇 맵핑 + 자율주행 | `<결과 기입>` |
+| 5 | 실제 PCB 로봇 맵핑 + 자율주행 | USB(UART) 연결 + teleop으로 실물 모터 구동 (맵핑·자율주행은 미완) |
 
 ### 시스템 구조
 ![pipeline](docs/images/ros2_mcu_pipeline.png)
@@ -86,19 +86,22 @@ RViz에서 2D Pose Estimate를 (0, 0), +x 방향으로 찍고 2D Goal Pose로 �
 
 ### 2.4 파트 5 — 실제 로봇
 
-**펌웨어 빌드·플래시** (`menuconfig`에서 Wi-Fi SSID/비밀번호, Agent IP, 포트 8888 설정)
+**펌웨어 빌드·플래시** (USB 시리얼 UART 방식, `firmware/esp32` = 강사 제공 `motor_teleop`을 UART로 바꾼 버전)
 ```bash
 cp -r $F/firmware/esp32 ~/robot_navigation/firmware/
 idfsh
 cd ~/robot_navigation/firmware/esp32
-idf.py set-target esp32 && idf.py reconfigure && idf.py menuconfig
-idf.py build && idf.py -p /dev/ttyUSB0 flash monitor
+idf.py set-target esp32 && idf.py clean-microros && idf.py reconfigure
+idf.py menuconfig    # micro-ROS network interface: "Micro XRCE-DDS over UART", UART Settings 전부 -1
+idf.py build && idf.py -p /dev/ttyUSB0 flash      # monitor 사용 금지 (USB를 Agent가 사용)
 ```
 
 **PC (ROS 2)**
 ```bash
-ros2 run micro_ros_agent micro_ros_agent udp4 --port 8888 -v6        # 터미널 1 (UART면: serial --dev /dev/ttyUSB0 -b 115200)
-# ESP32 리셋 → ros2 topic list 에 /scan /odom 확인
+export ROS_DOMAIN_ID=16
+ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/ttyUSB0 -b 115200 -v6   # 터미널 1
+# ESP32 리셋 → teleop: ros2 run teleop_twist_keyboard teleop_twist_keyboard
+# (아래는 3-Task 펌웨어 esp32_team_full 사용 시) ros2 topic list 에 /scan /odom 확인
 
 # 맵핑: 터미널 2
 ros2 launch final_project full_navigation.launch.py slam:=True
@@ -329,7 +332,7 @@ critic 가중치는 기본값을 유지했다. 코스트맵 모양을 바꾸는 
 | 로봇 크기 | burger 반지름 0.105 m | PCB 0.20 × 0.1115 m + 바퀴 → 반지름 약 0.145 m → `full_navigation`에서 `robot_radius: 0.15`로 덮어씀 |
 
 ### 9.2 `main.cpp` — RTOS Task 설계
-펌웨어는 ESP-IDF + FreeRTOS + micro-ROS(Wi-Fi UDP)로 동작하며 Task 3개로 나눴다.
+아래는 팀 3-Task 펌웨어(`firmware/esp32_team_full`, ESP-IDF + FreeRTOS + micro-ROS Wi-Fi UDP)의 설계다. 실제 시연에서 플래시한 `firmware/esp32`는 강사 제공 `motor_teleop`을 UART로 바꾼 버전이다(9.3).
 
 | Task | 코어 | 우선순위 | 주기 | 하는 일 |
 |---|---|---|---|---|
@@ -352,9 +355,20 @@ critic 가중치는 기본값을 유지했다. 코스트맵 모양을 바꾸는 
 - `ROS_DOMAIN_ID`, Wi-Fi SSID/비밀번호, Agent IP는 `main.cpp` 상단과 `menuconfig`에서 설정한다.
 
 ### 9.3 맵핑과 자율주행 결과
-`<수업 시간 실물 테스트 후 기입: final_map 이미지, 시연 영상, 성공 여부, 문제와 해결>`
+| 단계 | 결과 | 내용 |
+|---|---|---|
+| Wi-Fi(UDP) 연결 | ❌ | ESP32가 핫스팟에 접속하지 못함(`AP fail`) → UART로 전환 |
+| USB(UART) 연결 | ✅ | micro-ROS custom transport(UART0), `app-colcon.meta`의 `RMW_UXRCE_TRANSPORT=custom`, menuconfig "Micro XRCE-DDS over UART" |
+| teleop 실물 구동 | ✅ | 강사 제공 `motor_teleop`을 UART로 변경(Wi-Fi 접속 코드 → `rmw_uros_set_custom_transport`, UART0 로그 비활성화) → `teleop_twist_keyboard`의 `/cmd_vel`로 4바퀴 구동 |
+| 맵핑·자율주행 | ❌ | 시간 내에 3-Task 펌웨어(`/scan`, `/odom`, `/cmd_vel`)를 UART로 올려 검증하지 못함 |
 
-- 지도: `robot_navigation/colcon_ws/map/final_map.*`
+**문제와 해결**
+- flash 중 `could not open port` / 부트 모드 에러: USB 재연결, 로봇 배터리 OFF 후 BOOT 버튼을 누른 채 flash
+- 빌드 에러 `driver/ledc.h ... esp_driver_ledc`: `main/CMakeLists.txt`의 `REQUIRES`에 드라이버 추가
+- UART에서 ESP 로그가 통신과 같은 UART0로 나가면 패킷이 깨짐 → `esp_log_level_set("*", ESP_LOG_NONE)`
+
+**남은 과제:** 3-Task 펌웨어를 같은 방식으로 UART로 바꿔(921600 bps, LaserScan·Odometry 대역폭 확보) `full_navigation.launch.py slam:=True`로 맵핑 → `final_map` → 자율주행
+
 - 시연 영상: [`final_project.mp4`](docs/videos/final_project.mp4)
 
 ---
@@ -379,7 +393,8 @@ FinalProject/
     │   ├── behavior_trees/nav_to.xml
     │   ├── map/                   custom_map, narrow_map, final_map (.pgm/.yaml)
     │   └── rviz/final_config.rviz
-    ├── firmware/esp32/            ESP-IDF + micro-ROS 펌웨어
+    ├── firmware/esp32/            실제 시연 펌웨어 (motor_teleop, UART)
+    ├── firmware/esp32_team_full/  팀 3-Task 펌웨어 (LiDAR·엔코더·모터, Wi-Fi UDP)
     └── scripts/                   arduino-ide, groot2, idfsh
 ```
 
@@ -410,7 +425,7 @@ FinalProject/
 | 2 | 갇힘 없이 custom_world 맵핑, SLAM 파라미터로 지도 깨짐 해결 | [mapping.mp4](docs/videos/mapping.mp4) |
 | 3 | narrow_world 2/4 → 4/4 | [narrow_after_tuning.mp4](docs/videos/narrow_after_tuning.mp4) |
 | 4 | 초기 위치 오류: 원본 실패 → 수정 BT 성공 | [project2_modified.mp4](docs/videos/project2_modified.mp4) |
-| 5 | `<기입>` | [final_project.mp4](docs/videos/final_project.mp4) |
+| 5 | UART 연결 + teleop 실물 구동 (맵핑·자율주행 미완) | [final_project.mp4](docs/videos/final_project.mp4) |
 
 ---
 
