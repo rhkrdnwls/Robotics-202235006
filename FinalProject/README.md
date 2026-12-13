@@ -4,6 +4,7 @@
 - 수업: 로봇 자율주행: 고수준 판단 및 저수준 제어
 - 환경: Ubuntu 24.04, ROS 2 Jazzy, Gazebo (gz sim), Nav2 (NavFn + MPPI), slam_toolbox, ESP32 + FreeRTOS + micro-ROS (ESP-IDF v5.5.5), Groot2 v1.10.0
 - 실제 로봇 파트(5장)는 2인 팀 작업이다. 팀원: 양OO (202135796) / 3-Task 펌웨어(`firmware/esp32_team_full`) 작성: 양OO / UART 전환·teleop 실물 테스트: 202235006 곽우진
+- 발표 자료: [final_presentation.pdf](docs/final_presentation.pdf) / [final_presentation.pptx](docs/final_presentation.pptx)
 
 ## 목차
 1. [최종 프로젝트 개요](#1-최종-프로젝트-개요)
@@ -65,7 +66,7 @@ for s in arduino-ide groot2 idfsh; do sudo ln -sf ~/robot_navigation/scripts/$s 
 # 4) 빌드 (반드시 워크스페이스에서)
 cd $WS && colcon build --packages-select final_project 3_lidar 8_custom_config && source install/setup.bash
 ```
-- 파트 2·3의 Gazebo 실행에는 이전 실습 패키지 `6_gazebo`(custom_world, narrow_world), `9_navigation`(월드 + 로봇 스폰, `/cmd_vel` 브리지 `Twist`)이 필요하다. 레포의 `late_261205_202235006/6_gazebo`, `261206_202235006/9_navigation`을 `$WS/src`에 복사해 함께 빌드한다.
+- 파트 2·3의 Gazebo 실행에는 이전 실습 패키지 `6_gazebo`(custom_world, narrow_world), `9_navigation`(월드 + 로봇 스폰, `/cmd_vel` 브리지 `Twist`)이 필요하다. 레포의 `261205_202235006/6_gazebo`, `261206_202235006/9_navigation`을 `$WS/src`에 복사해 함께 빌드한다.
 - `final_project/worlds/`는 보관용이라 `setup.py`에 넣지 않았다.
 
 ### 2.2 파트 2 — custom_world 맵핑 (3_lidar)
@@ -189,7 +190,7 @@ ESP32가 LiDAR 패킷을 직접 읽어 장애물을 피하는 저수준 주행�
 | 종료 | 전방 400 mm 안이 0.3초 동안 비어 있으면 MOVE. 시작(250)과 종료(400) 기준을 다르게 둔 **히스테리시스**로 경계에서 떨지 않음. 시간은 `delay()` 대신 `millis()`로 재서 LiDAR 수신을 멈추지 않음 |
 
 - 진행 중 고친 점: 한 방향으로만 돌던 것을 넓은 쪽 회전으로 개선, 좁은 곳에서 회전이 끝나지 않아 종료 거리 500 → 400 mm, 전방을 다 훑은 직후에 방향을 정하도록 수정, 매 바퀴 전체 출력을 없애 수신 지연 제거.
-- 시연 영상: [`project1.mp4`](docs/videos/project1.mp4)
+- 시연 영상: [`project1_drive.mp4`](docs/videos/project1_drive.mp4)
 
 ---
 
@@ -369,7 +370,7 @@ critic 가중치는 기본값을 유지했다. 코스트맵 모양을 바꾸는 
 
 **남은 과제:** 3-Task 펌웨어를 같은 방식으로 UART로 바꿔(921600 bps, LaserScan·Odometry 대역폭 확보) `full_navigation.launch.py slam:=True`로 맵핑 → `final_map` → 자율주행
 
-- 시연 영상: [`final_project.mp4`](docs/videos/final_project.mp4)
+- 시연 영상: [`project5_teleop.mp4`](docs/videos/project5_teleop.mp4)
 
 ---
 
@@ -381,9 +382,9 @@ FinalProject/
 ├── docs/
 │   ├── images/        project1_algorithm, fsm_escape_oa, custom_map, map_broken, narrow_before/after,
 │   │                  bt_original, bt_modified, ros2_mcu_pipeline
-│   ├── videos/        project1, mapping, narrow_before_tuning, narrow_after_tuning,
-│   │                  project2_original, project2_modified, final_project
-│   └── *.pdf          발표 자료
+│   ├── videos/        project1_drive, mapping, narrow_before_tuning, narrow_after_tuning,
+│   │                  project2_original, project2_modified, project5_teleop
+│   └── final_presentation.pdf / .pptx   발표 자료
 └── robot_navigation/
     ├── colcon_ws/
     │   ├── src/
@@ -421,11 +422,11 @@ FinalProject/
 
 | 파트 | 결과 | 영상 |
 |---|---|---|
-| 1 | 장애물 감지 → 넓은 쪽 회전 → 직진 반복 | [project1.mp4](docs/videos/project1.mp4) |
+| 1 | 장애물 감지 → 넓은 쪽 회전 → 직진 반복 | [project1_drive.mp4](docs/videos/project1_drive.mp4) |
 | 2 | 갇힘 없이 custom_world 맵핑, SLAM 파라미터로 지도 깨짐 해결 | [mapping.mp4](docs/videos/mapping.mp4) |
 | 3 | narrow_world 2/4 → 4/4 | [narrow_after_tuning.mp4](docs/videos/narrow_after_tuning.mp4) |
 | 4 | 초기 위치 오류: 원본 실패 → 수정 BT 성공 | [project2_modified.mp4](docs/videos/project2_modified.mp4) |
-| 5 | UART 연결 + teleop 실물 구동 (맵핑·자율주행 미완) | [final_project.mp4](docs/videos/final_project.mp4) |
+| 5 | UART 연결 + teleop 실물 구동 (맵핑·자율주행 미완) | [project5_teleop.mp4](docs/videos/project5_teleop.mp4) |
 
 ---
 
