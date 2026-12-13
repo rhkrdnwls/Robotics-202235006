@@ -37,6 +37,8 @@
 ### 시스템 구조
 ![pipeline](docs/images/ros2_mcu_pipeline.png)
 
+> 위 그림은 파트 5의 **설계 구조**다. 실제로는 USB(UART) 연결 + teleop 모터 구동까지 구현했고, LiDAR·엔코더 Task와 맵핑·자율주행은 남은 과제다(9.3).
+
 Gazebo가 대신 해 주던 일(`/scan`, `/odom`, TF, `/cmd_vel` 실행)을 실제 로봇에서는 ESP32 펌웨어와 PC 노드가 나눠서 맡는다(9.1).
 
 ---
@@ -392,7 +394,7 @@ FinalProject/
     │   │   ├── 3_lidar/           파트 2 장애물 회피 노드
     │   │   └── 8_custom_config/   파트 2 맵핑용 launch / SLAM 설정
     │   ├── behavior_trees/nav_to.xml
-    │   ├── map/                   custom_map, narrow_map, final_map (.pgm/.yaml)
+    │   ├── map/                   custom_map, narrow_map (.pgm/.yaml), final_map은 실물 맵핑 미완으로 없음
     │   └── rviz/final_config.rviz
     ├── firmware/esp32/            실제 시연 펌웨어 (motor_teleop, UART)
     ├── firmware/esp32_team_full/  팀 3-Task 펌웨어 (LiDAR·엔코더·모터, Wi-Fi UDP)
